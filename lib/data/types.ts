@@ -2,6 +2,7 @@ export interface Question {
   id: string;
   text: string;
   answer?: string;
+  hint?: string;
   difficulty?: 'easy' | 'medium' | 'hard';
 }
 

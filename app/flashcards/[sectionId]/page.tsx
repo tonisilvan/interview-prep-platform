@@ -18,6 +18,7 @@ export default function FlashcardsSection({
   
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [showFullAnswer, setShowFullAnswer] = useState(false);
 
   if (!section) {
     notFound();
@@ -50,6 +51,11 @@ export default function FlashcardsSection({
 
   const handleFlip = () => {
     setIsFlipped(!isFlipped);
+    setShowFullAnswer(false);
+  };
+
+  const handleShowFullAnswer = () => {
+    setShowFullAnswer(true);
   };
 
   const handleMarkComplete = () => {
@@ -109,11 +115,32 @@ export default function FlashcardsSection({
               transform: 'rotateY(180deg)'
             }}
           >
-            <div className="text-sm font-semibold mb-4 opacity-90">ANSWER</div>
-            <p className="text-lg text-center">
-              {currentQuestion.answer || 'Think about your answer and compare with your notes'}
-            </p>
-            <div className="mt-8 text-sm opacity-75">Click to see question again</div>
+            {!showFullAnswer ? (
+              <>
+                <div className="text-sm font-semibold mb-4 opacity-90">HINT</div>
+                <p className="text-lg text-center mb-6">
+                  {currentQuestion.hint || 'Think about this question and try to recall the answer'}
+                </p>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleShowFullAnswer();
+                  }}
+                  className="px-6 py-2 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg font-semibold transition-colors"
+                >
+                  Show Full Answer
+                </button>
+                <div className="mt-6 text-sm opacity-75">Click card to see question again</div>
+              </>
+            ) : (
+              <>
+                <div className="text-sm font-semibold mb-4 opacity-90">ANSWER</div>
+                <p className="text-lg text-center">
+                  {currentQuestion.answer || 'Think about your answer and compare with your notes'}
+                </p>
+                <div className="mt-8 text-sm opacity-75">Click to see question again</div>
+              </>
+            )}
           </div>
         </div>
       </div>

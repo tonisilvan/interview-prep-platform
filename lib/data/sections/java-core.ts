@@ -1820,10 +1820,10 @@ The key is to understand not just the syntax but the underlying principles and w
       { id: "java-32", text: "How do you write effective unit tests in Java?", difficulty: "medium" },
       
       // Common Questions
-      { id: "java-33", text: "What's the difference between == and equals()?", difficulty: "easy" },
-      { id: "java-34", text: "What's the difference between HashMap and Hashtable?", difficulty: "easy" },
-      { id: "java-35", text: "What is the difference between final, finally, and finalize?", difficulty: "medium" },
-      { id: "java-36", text: "What is the difference between String, StringBuilder, and StringBuffer?", difficulty: "medium" },
+      { id: "java-33", text: "What's the difference between == and equals()?", difficulty: "easy", hint: "Think about reference vs value comparison, and special behavior for String objects" },
+      { id: "java-34", text: "What's the difference between HashMap and Hashtable?", difficulty: "easy", hint: "Consider thread safety, null values, and legacy vs modern collections" },
+      { id: "java-35", text: "What is the difference between final, finally, and finalize?", difficulty: "medium", hint: "One is a keyword for variables, one is for exception handling, one is a method" },
+      { id: "java-36", text: "What is the difference between String, StringBuilder, and StringBuffer?", difficulty: "medium", hint: "Think about mutability, thread safety, and performance" },
       
       // Advanced - Design Patterns
       { id: "java-37", text: "How would you implement the Builder pattern?", difficulty: "hard" },

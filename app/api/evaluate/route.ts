@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
+const openai = process.env.OPENAI_API_KEY ? new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
-});
+}) : null;
 
 interface EvaluationRequest {
   question: string;
@@ -21,6 +21,13 @@ interface EvaluationResponse {
 
 export async function POST(request: NextRequest) {
   try {
+    if (!openai) {
+      return NextResponse.json(
+        { error: 'OpenAI API not configured. Voice evaluation is unavailable in this deployment.' },
+        { status: 503 }
+      );
+    }
+
     const body: EvaluationRequest = await request.json();
     const { question, answer, context } = body;
 
