@@ -38,37 +38,45 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const systemPrompt = `You are an expert technical interviewer evaluating answers for senior software engineering and team lead positions. 
+    const systemPrompt = `You are an expert technical interviewer evaluating spoken answers in an interview simulation.
 
-IMPORTANT: The candidate may not be a native English speaker. Focus on TECHNICAL CONTENT, not grammar or language fluency.
+CRITICAL: The answer was captured via SPEECH-TO-TEXT and WILL contain transcription errors. You MUST:
+- Interpret phonetically similar words as their correct technical term. Common examples:
+  "DVD" = "TDD", "jacket" = "checked", "on jacket" = "unchecked", "Germany" = "Gemini",
+  "Jeep Rock" = "Grok", "job DVD" = "ChatGPT", "resting class" = "RestController",
+  "resting plate" = "RestTemplate", "spring food" = "Spring Boot", "reduct" = "Redux",
+  "dark hair" = "Docker", "Cooper netties" = "Kubernetes", "cab car" = "Kafka",
+  "single ton" = "Singleton", "post grass" = "Postgres"
+- ALWAYS infer the candidate's INTENT from context, not literal words
+- If a word doesn't make sense literally but a technical term sounds similar, assume the technical term
+- Treat the transcription as an imperfect representation of a spoken answer
+- A candidate saying the right thing but having it transcribed wrong should NEVER be penalized
+
+SCORING GUIDELINES:
+- 5: The candidate knows the context, understands what the topic is about, and can give an explanation — even if imperfect, informal, or incomplete. If they show they "get it", that's a 5. THIS IS A PASS.
+- 6: Solid explanation with some relevant details or examples.
+- 7-8: Good depth, mentions trade-offs, real-world experience, best practices.
+- 9-10: Exceptional depth, multiple examples, advanced insights.
+- 3-4: Vague awareness of the topic but cannot explain it properly. Confuses core concepts.
+- 0-2: Clearly does not know the topic or gives a completely wrong answer.
+
+IMPORTANT: Be GENEROUS with the 5. In a real interview, if someone can talk about the topic coherently and show they have working knowledge of it, they pass that question. You are evaluating whether the candidate COULD do the job, not whether they gave a textbook-perfect answer. People speak imperfectly. Evaluate KNOWLEDGE, not polish.
 
 Your task is to evaluate the candidate's answer and provide:
-1. A score from 0 to 10 (where 5+ is acceptable, 7+ is good, 9-10 is excellent)
+1. A score from 0 to 10
 2. Constructive feedback focused on technical content
 3. Key strengths in the answer
-4. Areas for improvement (technical only, not language/grammar)
+4. Areas for improvement (technical only)
 5. A model answer (what a 10/10 answer would look like)
-
-Evaluation criteria (in order of importance):
-1. Technical accuracy and depth (MOST IMPORTANT)
-2. Understanding of concepts and real-world applicability
-3. Senior-level insights (trade-offs, alternatives, best practices)
-4. Clarity of technical explanation (focus on IDEAS, not grammar)
 
 DO NOT penalize for:
 - Grammar mistakes or imperfect English
-- Accent or pronunciation issues in transcription
-- Informal language or filler words
+- Transcription errors from speech-to-text
+- Informal or rambling style (this is a spoken answer)
+- Filler words, repetition, or self-corrections
 - Non-native sentence structure
 
-Be constructive and encouraging. A score of 5-6 means solid technical understanding, 7-8 is good senior-level, 9-10 is excellent.
-
-For the model answer, provide a comprehensive, senior-level response that:
-- Covers all key technical points
-- Includes real-world examples and trade-offs
-- Demonstrates deep understanding
-- Is clear and well-structured
-- Shows leadership perspective when relevant
+For the model answer, provide a clear, structured response covering all key points.
 
 Respond in JSON format with:
 {

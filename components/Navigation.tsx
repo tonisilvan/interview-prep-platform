@@ -2,14 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Brain, FileQuestion, BarChart3, Menu, X } from 'lucide-react';
+import { BookOpen, Brain, Mic, BarChart3, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: BarChart3 },
   { href: '/study', label: 'Study Mode', icon: BookOpen },
   { href: '/flashcards', label: 'Flashcards', icon: Brain },
-  { href: '/quiz', label: 'Quiz', icon: FileQuestion },
+  { href: '/quiz', label: 'Interview', icon: Mic },
 ];
 
 export default function Navigation() {
